@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reward Ads System</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<!-- 🔥 AdsBitvex App Script (App ID বসাও) -->
+<script src="https://mzedrmdgzuonhulzzssx.supabase.co/functions/v1/ad-script?appid=b1be9ba9-258"></script>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  font-family:sans-serif;
+  color:white;
+}
+
+.card{
+  width:320px;
+  background:rgba(0,0,0,0.6);
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
+}
+
+button{
+  padding:12px 18px;
+  border:none;
+  border-radius:10px;
+  background:#00e5ff;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+.stat{
+  margin-top:15px;
+  font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>💰 Reward Ads System</h2>
+
+  <button onclick="watchAd()">🎬 Watch Ad</button>
+
+  <div class="stat">
+    Ads Watched: <span id="count">0</span>
+  </div>
+
+  <div class="stat">
+    Status: <span id="status">Ready</span>
+  </div>
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+
+// 🔥 Load saved count
+let count = localStorage.getItem("adCount") || 0;
+document.getElementById("count").innerText = count;
+
+// 🎬 Watch Ad Function
+function watchAd(){
+
+  document.getElementById("status").innerText = "Loading Ad...";
+
+  if(typeof window.showadsbitvex === "function"){
+
+    window.showadsbitvex()
+      .then(() => {
+
+        // ✅ Reward success
+        count++;
+        localStorage.setItem("adCount", count);
+        document.getElementById("count").innerText = count;
+
+        document.getElementById("status").innerText = "Reward Earned 🎉";
+
+        setTimeout(()=>{
+          document.getElementById("status").innerText = "Ready";
+        },2000);
+
+      })
+      .catch((e) => {
+        console.log(e);
+        document.getElementById("status").innerText = "No Ad Available ❌";
+      });
+
+  } else {
+    document.getElementById("status").innerText = "SDK Not Loaded ❌";
+  }
+}
+</script>
+
+</body>
+</html>
